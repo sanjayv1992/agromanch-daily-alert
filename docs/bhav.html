@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पूरे देश के मंडी भाव — AgroManch</title>
+<meta name="description" content="देश की हर मंडी का आज का भाव — राज्य, ज़िला, मंडी या फ़सल चुनकर। स्रोत: AGMARKNET, भारत सरकार।">
+<style>
+  :root { --green:#1b7a3d; --bg:#eef7f0; --card:#fff; --ink:#1f2a22; --muted:#5d6b61; --line:#dfe9e2; --soft:#e3f2e7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --green:#5cc082; --bg:#101813; --card:#18231c; --ink:#e6efe8; --muted:#9db2a4; --line:#2a3a30; --soft:#1f3226; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Segoe UI',system-ui,'Noto Sans Devanagari',sans-serif; }
+  header { background:#1b7a3d; color:#fff; padding:14px 16px; }
+  header h1 { margin:0; font-size:1.2rem; }
+  header p { margin:4px 0 0; font-size:.82rem; opacity:.92; }
+  main { max-width:760px; margin:0 auto; padding:12px 16px 32px; }
+  .filters { display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--card); padding:12px; border-radius:12px;
+             box-shadow:0 1px 4px rgba(0,0,0,.1); }
+  label { font-size:.8rem; color:var(--muted); display:block; margin-bottom:3px; }
+  select { width:100%; padding:10px 8px; font-size:1rem; border-radius:8px; border:1px solid var(--line);
+           background:var(--card); color:var(--ink); }
+  .reset { grid-column:1 / -1; padding:9px; border:none; border-radius:8px; background:var(--soft); color:var(--green);
+           font-weight:600; font-size:.95rem; cursor:pointer; }
+  .info { font-size:.85rem; color:var(--muted); margin:12px 2px 6px; }
+  .card { background:var(--card); border-radius:12px; box-shadow:0 1px 4px rgba(0,0,0,.1); margin-bottom:10px; overflow:hidden; }
+  .card h2 { margin:0; padding:9px 12px; background:var(--soft); color:var(--green); font-size:.98rem; }
+  .card h2 small { color:var(--muted); font-weight:400; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { padding:7px 10px; text-align:left; border-top:1px solid var(--line); }
+  th { font-size:.78rem; color:var(--muted); font-weight:600; }
+  td.n, th.n { text-align:right; white-space:nowrap; }
+  td .v { display:block; font-size:.76rem; color:var(--muted); }
+  .modal { font-weight:700; color:var(--green); }
+  .empty { text-align:center; color:var(--muted); padding:28px 12px; }
+  footer { text-align:center; font-size:.85rem; color:var(--muted); padding:14px 0 4px; line-height:1.9; }
+  footer a { color:var(--green); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌾 पूरे देश के मंडी भाव</h1>
+  <p id="meta">भाव लोड हो रहे हैं…</p>
+</header>
+<main>
+  <div class="filters">
+    <div><label for="st">राज्य</label><select id="st"></select></div>
+    <div><label for="di">ज़िला</label><select id="di"></select></div>
+    <div><label for="mk">मंडी</label><select id="mk"></select></div>
+    <div><label for="cr">फ़सल</label><select id="cr"></select></div>
+    <button class="reset" id="reset" type="button">सब हटाएँ</button>
+  </div>
+  <p class="info" id="info"></p>
+  <div id="out"></div>
+  <footer>
+    भाव ₹ प्रति क्विंटल · स्रोत: AGMARKNET (भारत सरकार) · भाव मंडी और दिन के साथ बदलते हैं<br>
+    📢 रोज़ की जानकारी: <a href="https://t.me/agromanch">@agromanch Telegram</a> ·
+    <a href="https://play.google.com/store/apps/details?id=com.agromanch.app&referrer=utm_source%3Dmandipage">AgroManch ऐप (मुफ़्त)</a><br>
+    <a href="./">यूपी के 5 ज़िलों के WhatsApp संदेश</a>
+  </footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ALL = "";
+const LIMIT = 400;
+let D = null;
+const by = (a, b) => a.localeCompare(b, "hi");
+
+function opts(sel, items, first, keep) {
+  sel.innerHTML = "";
+  sel.append(new Option(first, ALL));
+  items.forEach(x => sel.append(new Option(x, x)));
+  sel.value = items.includes(keep) ? keep : ALL;
+}
+
+// सारी पंक्तियाँ जो चुने हुए राज्य/ज़िला/मंडी में आती हैं
+function rows(st, di, mk) {
+  const out = [];
+  for (const [s, dists] of Object.entries(D.states)) {
+    if (st && s !== st) continue;
+    for (const [d, mkts] of Object.entries(dists)) {
+      if (di && d !== di) continue;
+      for (const [m, list] of Object.entries(mkts)) {
+        if (mk && m !== mk) continue;
+        list.forEach(r => out.push({s, d, m, r}));
+      }
+    }
+  }
+  return out;
+}
+
+function refresh(changed) {
+  const st = $("st").value, di = $("di").value, mk = $("mk").value, cr = $("cr").value;
+  if (changed === "st") { $("di").value = ALL; $("mk").value = ALL; }
+  if (changed === "di") { $("mk").value = ALL; }
+  const S = $("st").value, Di = $("di").value;
+  opts($("di"), S ? Object.keys(D.states[S]).sort(by) : [], S ? "सब ज़िले" : "पहले राज्य चुनें", Di);
+  const dNow = $("di").value;
+  opts($("mk"), S && dNow ? Object.keys(D.states[S][dNow]).sort(by) : [], dNow ? "सब मंडियाँ" : "पहले ज़िला चुनें", $("mk").value);
+  const base = rows(S, dNow, $("mk").value);
+  const crops = [...new Set(rows(S, dNow, $("mk").value).map(x => x.r[0]))].sort(by);
+  opts($("cr"), crops, "सब फ़सलें", cr);
+  try { localStorage.setItem("bhav", JSON.stringify([S, dNow, $("mk").value, $("cr").value])); } catch (e) {}
+  render(base);
+}
+
+function render(base) {
+  const crop = $("cr").value, S = $("st").value;
+  const list = crop ? base.filter(x => x.r[0] === crop) : base;
+  const out = $("out");
+  out.innerHTML = "";
+  if (!S && !crop) {
+    $("info").textContent = "राज्य चुनिए — या कोई फ़सल चुनकर देखिए कि देश की किन मंडियों में उसका क्या भाव है।";
+    return;
+  }
+  if (!list.length) {
+    $("info").textContent = "";
+    out.innerHTML = '<div class="card empty">इस चुनाव के लिए आज कोई भाव नहीं आया।</div>';
+    return;
+  }
+  if (crop) {
+    // फ़सल चुनी: मंडी-वार, सबसे ऊँचा आम भाव ऊपर
+    list.sort((a, b) => b.r[4] - a.r[4]);
+    const shown = list.slice(0, LIMIT);
+    $("info").textContent = `${crop}: ${list.length} मंडियों के भाव` + (list.length > LIMIT ? ` (ऊपर के ${LIMIT})` : "") +
+      " — सबसे ऊँचा भाव सबसे ऊपर";
+    const t = table(["मंडी", "न्यूनतम", "अधिकतम", "आम भाव"]);
+    shown.forEach(({s, d, m, r}) => t.append(tr([`${m}<span class="v">${d}, ${s}${r[1] ? " · " + esc(r[1]) : ""} · ${r[5]}</span>`,
+      rs(r[2]), rs(r[3]), `<span class="modal">${rs(r[4])}</span>`])));
+    out.append(card(`🌾 ${crop}`, "", t));
+    return;
+  }
+  // राज्य/ज़िला/मंडी चुनी: मंडी-वार कार्ड, हर कार्ड में सब फ़सलें
+  const groups = new Map();
+  list.forEach(x => { const k = x.s + "|" + x.d + "|" + x.m; (groups.get(k) || groups.set(k, []).get(k)).push(x); });
+  const keys = [...groups.keys()].sort(by);
+  $("info").textContent = `${keys.length} मंडियाँ, ${list.length} भाव` + (keys.length > 60 ? " — ज़िला चुनकर छोटा कीजिए" : "");
+  keys.slice(0, 60).forEach(k => {
+    const g = groups.get(k), {s, d, m} = g[0];
+    const t = table(["फ़सल", "न्यूनतम", "अधिकतम", "आम भाव"]);
+    g.forEach(({r}) => t.append(tr([`${esc(r[0])}<span class="v">${r[1] ? esc(r[1]) + " · " : ""}${r[5]}</span>`,
+      rs(r[2]), rs(r[3]), `<span class="modal">${rs(r[4])}</span>`])));
+    out.append(card(`📍 ${m}`, `${d}, ${s}`, t));
+  });
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rs = v => v ? "₹" + Number(v).toLocaleString("en-IN") : "—";
+function table(h) {
+  const t = document.createElement("table");
+  t.innerHTML = "<tr>" + h.map((x, i) => `<th class="${i ? "n" : ""}">${x}</th>`).join("") + "</tr>";
+  return t;
+}
+function tr(cells) {
+  const r = document.createElement("tr");
+  r.innerHTML = cells.map((x, i) => `<td class="${i ? "n" : ""}">${x}</td>`).join("");
+  return r;
+}
+function card(title, sub, body) {
+  const c = document.createElement("div");
+  c.className = "card";
+  c.innerHTML = `<h2>${esc(title)} ${sub ? "<small>" + esc(sub) + "</small>" : ""}</h2>`;
+  c.append(body);
+  return c;
+}
+
+fetch("data/all-india.json", {cache: "no-cache"}).then(r => r.json()).then(j => {
+  D = j;
+  const [y, mo, da] = (j.date || "").split("-");
+  const n = Object.keys(j.states).length;
+  $("meta").textContent = `${da}/${mo}/${y} तक के ताज़ा भाव · ${n} राज्य · ${j.count.toLocaleString("en-IN")} भाव · स्रोत: AGMARKNET`;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("bhav") || "null"); } catch (e) {}
+  const states = Object.keys(j.states).sort(by);
+  const want = saved && saved[0] !== undefined ? saved[0] : (states.includes("उत्तर प्रदेश") ? "उत्तर प्रदेश" : ALL);
+  opts($("st"), states, "सब राज्य", want);
+  opts($("di"), [], "", ALL); opts($("mk"), [], "", ALL); opts($("cr"), [], "", ALL);
+  if (saved && $("st").value === saved[0]) {
+    refresh();
+    $("di").value = saved[1] || ALL; refresh();
+    $("mk").value = saved[2] || ALL; refresh();
+    $("cr").value = saved[3] || ALL; refresh();
+  } else refresh();
+}).catch(() => { $("meta").textContent = "भाव अभी लोड नहीं हुए — थोड़ी देर बाद फिर खोलिए।"; });
+
+["st", "di", "mk", "cr"].forEach(id => $(id).addEventListener("change", () => refresh(id)));
+$("reset").addEventListener("click", () => { $("st").value = ALL; refresh("st"); $("cr").value = ALL; refresh(); });
+</script>
+</body>
+</html>

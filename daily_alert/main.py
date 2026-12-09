@@ -66,6 +66,13 @@ def main():
     with open(json_path, "w", encoding="utf-8") as f:
         f.write(build_json(messages, rates_all, weather_all, today))
 
+    print("\n[4/4] पूरे देश के मंडी भाव (docs/bhav.html के लिए)...")
+    try:
+        from all_india import write as write_all_india
+        write_all_india(config, os.path.join(REPO_ROOT, "docs", "data", "all-india.json"))
+    except Exception as e:  # noqa: BLE001 — 5 ज़िलों वाला page हर हाल में बने
+        print(f"  [all-india] छोड़ा: {type(e).__name__}: {e}")
+
     print(f"\n✔ Page तैयार: {html_path}")
     print(f"✔ Data:        {json_path}")
 

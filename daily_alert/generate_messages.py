@@ -97,6 +97,8 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   .copy.done {{ background:#cfe9d6; }}
   .wa {{ background:#25d366; color:#fff; }}
   footer {{ text-align:center; font-size:.78rem; color:#666; padding:10px 0 24px; }}
+  .allindia {{ display:block; margin:4px 0 16px; padding:14px; border-radius:12px; background:#1b7a3d; color:#fff;
+              font-weight:700; text-decoration:none; text-align:center; font-size:1.02rem; }}
 </style>
 </head>
 <body>
@@ -105,6 +107,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <p>{date_line} &nbsp;|&nbsp; हर message को Copy करें या सीधे WhatsApp पर भेजें</p>
 </header>
 <main>
+<a class="allindia" href="bhav.html">🇮🇳 पूरे देश की हर मंडी का भाव देखें — राज्य, ज़िला, मंडी या फ़सल चुनकर →</a>
 {cards}
 </main>
 <footer>Auto-generated daily &middot; Agromanch Pvt Ltd &middot; भाव स्रोत: Agmarknet (data.gov.in) + स्थानीय जानकारी</footer>
