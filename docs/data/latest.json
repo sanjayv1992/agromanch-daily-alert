@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "districts": [
     {
       "name": "Ballia",
       "hindi": "बलिया",
       "rates": {},
       "weather": {
-        "tmax": 20,
-        "tmin": 9,
+        "tmax": 21,
+        "tmin": 10,
         "rain_prob": 0,
         "rain_mm": 0.0,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 20 दिसंबर 2026, रविवार\n📍 ज़िला: बलिया\n\nआज मंडी भाव उपलब्ध नहीं है।\n\n*मौसम:* 20°/9°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 21 दिसंबर 2026, सोमवार\n📍 ज़िला: बलिया\n\nआज मंडी भाव उपलब्ध नहीं है।\n\n*मौसम:* 21°/10°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     },
     {
       "name": "Mau",
@@ -25,66 +25,73 @@
         "rain_mm": 0.0,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 20 दिसंबर 2026, रविवार\n📍 ज़िला: मऊ\n\nआज मंडी भाव उपलब्ध नहीं है।\n\n*मौसम:* 20°/9°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 21 दिसंबर 2026, सोमवार\n📍 ज़िला: मऊ\n\nआज मंडी भाव उपलब्ध नहीं है।\n\n*मौसम:* 20°/9°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     },
     {
       "name": "Deoria",
       "hindi": "देवरिया",
       "rates": {
         "धान": {
-          "price": 2320,
-          "date": "2026-12-20",
+          "price": 2200,
+          "date": "2026-12-21",
           "source": "Devariya APMC मंडी",
           "from": "api"
         }
       },
       "weather": {
-        "tmax": 20,
+        "tmax": 21,
         "tmin": 9,
         "rain_prob": 0,
         "rain_mm": 0.0,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 20 दिसंबर 2026, रविवार\n📍 ज़िला: देवरिया\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2320 (Devariya APMC मंडी)\n\n*मौसम:* 20°/9°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 21 दिसंबर 2026, सोमवार\n📍 ज़िला: देवरिया\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2200 (Devariya APMC मंडी)\n\n*मौसम:* 21°/9°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     },
     {
       "name": "Ghazipur",
       "hindi": "ग़ाज़ीपुर",
-      "rates": {},
+      "rates": {
+        "धान": {
+          "price": 2500,
+          "date": "2026-12-21",
+          "source": "Jangipura APMC मंडी",
+          "from": "api"
+        },
+        "हरी मिर्च": {
+          "price": 1000,
+          "date": "2026-12-21",
+          "source": "Jangipura APMC मंडी",
+          "from": "api"
+        }
+      },
       "weather": {
-        "tmax": 20,
+        "tmax": 21,
         "tmin": 10,
         "rain_prob": 0,
         "rain_mm": 0.0,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 20 दिसंबर 2026, रविवार\n📍 ज़िला: ग़ाज़ीपुर\n\nआज मंडी भाव उपलब्ध नहीं है।\n\n*मौसम:* 20°/10°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 21 दिसंबर 2026, सोमवार\n📍 ज़िला: ग़ाज़ीपुर\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2500 (Jangipura APMC मंडी)\n• हरी मिर्च: ₹1000 (Jangipura APMC मंडी)\n\n*मौसम:* 21°/10°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     },
     {
       "name": "Azamgarh",
       "hindi": "आज़मगढ़",
       "rates": {
         "धान": {
-          "price": 2441,
-          "date": "2026-12-20",
+          "price": 2400,
+          "date": "2026-12-21",
           "source": "Azamgarh APMC मंडी",
           "from": "api"
         },
         "गेहूं": {
-          "price": 2600,
-          "date": "2026-12-20",
+          "price": 2585,
+          "date": "2026-12-21",
           "source": "Azamgarh APMC मंडी",
           "from": "api"
         },
-        "प्याज": {
-          "price": 3923,
-          "date": "2026-12-20",
-          "source": "Azamgarh APMC मंडी",
-          "from": "api"
-        },
-        "लहसुन": {
-          "price": 8509,
-          "date": "2026-12-20",
+        "आलू": {
+          "price": 600,
+          "date": "2026-12-21",
           "source": "Azamgarh APMC मंडी",
           "from": "api"
         }
@@ -96,7 +103,7 @@
         "rain_mm": 0.0,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 20 दिसंबर 2026, रविवार\n📍 ज़िला: आज़मगढ़\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2441 (Azamgarh APMC मंडी)\n• गेहूं: ₹2600 (Azamgarh APMC मंडी)\n• प्याज: ₹3923 (Azamgarh APMC मंडी)\n• लहसुन: ₹8509 (Azamgarh APMC मंडी)\n\n*मौसम:* 20°/9°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 21 दिसंबर 2026, सोमवार\n📍 ज़िला: आज़मगढ़\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2400 (Azamgarh APMC मंडी)\n• गेहूं: ₹2585 (Azamgarh APMC मंडी)\n• आलू: ₹600 (Azamgarh APMC मंडी)\n\n*मौसम:* 20°/9°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     }
   ]
 }
