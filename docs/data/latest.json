@@ -1,98 +1,140 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "districts": [
     {
       "name": "Ballia",
       "hindi": "बलिया",
-      "rates": {
-        "धान": {
-          "price": 2450,
-          "date": "2026-12-26",
-          "source": "Ballia APMC मंडी",
-          "from": "api"
-        }
-      },
+      "rates": {},
       "weather": {
-        "tmax": 24,
-        "tmin": 14,
-        "rain_prob": 0,
-        "rain_mm": 0.0,
+        "tmax": 22,
+        "tmin": 15,
+        "rain_prob": 24,
+        "rain_mm": 1.1,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 26 दिसंबर 2026, शनिवार\n📍 ज़िला: बलिया\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2450 (Ballia APMC मंडी)\n\n*मौसम:* 24°/14°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 27 दिसंबर 2026, रविवार\n📍 ज़िला: बलिया\n\nआज मंडी भाव उपलब्ध नहीं है।\n\n*मौसम:* 22°/15°C, बारिश की संभावना 24%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     },
     {
       "name": "Mau",
       "hindi": "मऊ",
-      "rates": {},
+      "rates": {
+        "धान": {
+          "price": 2441,
+          "date": "2026-12-27",
+          "source": "Doharighat APMC मंडी",
+          "from": "api"
+        },
+        "गेहूं": {
+          "price": 2890,
+          "date": "2026-12-27",
+          "source": "Kopaganj APMC मंडी",
+          "from": "api"
+        },
+        "मूंगफली": {
+          "price": 8315,
+          "date": "2026-12-27",
+          "source": "Kopaganj APMC मंडी",
+          "from": "api"
+        }
+      },
       "weather": {
-        "tmax": 24,
-        "tmin": 14,
-        "rain_prob": 0,
-        "rain_mm": 0.0,
+        "tmax": 23,
+        "tmin": 15,
+        "rain_prob": 23,
+        "rain_mm": 0.2,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 26 दिसंबर 2026, शनिवार\n📍 ज़िला: मऊ\n\nआज मंडी भाव उपलब्ध नहीं है।\n\n*मौसम:* 24°/14°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 27 दिसंबर 2026, रविवार\n📍 ज़िला: मऊ\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2441 (Doharighat APMC मंडी)\n• गेहूं: ₹2890 (Kopaganj APMC मंडी)\n• मूंगफली: ₹8315 (Kopaganj APMC मंडी)\n\n*मौसम:* 23°/15°C, बारिश की संभावना 23%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     },
     {
       "name": "Deoria",
       "hindi": "देवरिया",
       "rates": {
         "धान": {
-          "price": 2500,
-          "date": "2026-12-26",
+          "price": 2200,
+          "date": "2026-12-27",
           "source": "Devariya APMC मंडी",
           "from": "api"
         }
       },
       "weather": {
-        "tmax": 23,
-        "tmin": 13,
-        "rain_prob": 0,
-        "rain_mm": 0.0,
+        "tmax": 22,
+        "tmin": 15,
+        "rain_prob": 17,
+        "rain_mm": 0.1,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 26 दिसंबर 2026, शनिवार\n📍 ज़िला: देवरिया\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2500 (Devariya APMC मंडी)\n\n*मौसम:* 23°/13°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 27 दिसंबर 2026, रविवार\n📍 ज़िला: देवरिया\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2200 (Devariya APMC मंडी)\n\n*मौसम:* 22°/15°C, बारिश की संभावना 17%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     },
     {
       "name": "Ghazipur",
       "hindi": "ग़ाज़ीपुर",
       "rates": {
-        "धान": {
-          "price": 2500,
-          "date": "2026-12-26",
-          "source": "Saidpur APMC मंडी",
+        "हरी मिर्च": {
+          "price": 1000,
+          "date": "2026-12-27",
+          "source": "Jangipura APMC मंडी",
           "from": "api"
         }
       },
       "weather": {
-        "tmax": 25,
-        "tmin": 15,
-        "rain_prob": 0,
-        "rain_mm": 0.0,
+        "tmax": 23,
+        "tmin": 16,
+        "rain_prob": 31,
+        "rain_mm": 2.2,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 26 दिसंबर 2026, शनिवार\n📍 ज़िला: ग़ाज़ीपुर\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2500 (Saidpur APMC मंडी)\n\n*मौसम:* 25°/15°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 27 दिसंबर 2026, रविवार\n📍 ज़िला: ग़ाज़ीपुर\n\n*मंडी भाव (₹/क्विंटल):*\n• हरी मिर्च: ₹1000 (Jangipura APMC मंडी)\n\n*मौसम:* 23°/16°C, बारिश की संभावना 31%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     },
     {
       "name": "Azamgarh",
       "hindi": "आज़मगढ़",
       "rates": {
-        "गेहूं": {
-          "price": 2708,
-          "date": "2026-12-26",
+        "धान": {
+          "price": 2441,
+          "date": "2026-12-27",
+          "source": "Azamgarh APMC मंडी",
+          "from": "api"
+        },
+        "आलू": {
+          "price": 2000,
+          "date": "2026-12-27",
+          "source": "Azamgarh APMC मंडी",
+          "from": "api"
+        },
+        "अदरक": {
+          "price": 3000,
+          "date": "2026-12-27",
+          "source": "Azamgarh APMC मंडी",
+          "from": "api"
+        },
+        "टमाटर": {
+          "price": 1622,
+          "date": "2026-12-27",
+          "source": "Azamgarh APMC मंडी",
+          "from": "api"
+        },
+        "लहसुन": {
+          "price": 4000,
+          "date": "2026-12-27",
+          "source": "Azamgarh APMC मंडी",
+          "from": "api"
+        },
+        "हरी मिर्च": {
+          "price": 2607,
+          "date": "2026-12-27",
           "source": "Azamgarh APMC मंडी",
           "from": "api"
         }
       },
       "weather": {
-        "tmax": 25,
-        "tmin": 14,
-        "rain_prob": 0,
-        "rain_mm": 0.0,
+        "tmax": 22,
+        "tmin": 15,
+        "rain_prob": 24,
+        "rain_mm": 1.4,
         "warnings": []
       },
-      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 26 दिसंबर 2026, शनिवार\n📍 ज़िला: आज़मगढ़\n\n*मंडी भाव (₹/क्विंटल):*\n• गेहूं: ₹2708 (Azamgarh APMC मंडी)\n\n*मौसम:* 25°/14°C, बारिश की संभावना 0%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
+      "message": "🌾 *अग्रोमंच दैनिक भाव*\n📅 27 दिसंबर 2026, रविवार\n📍 ज़िला: आज़मगढ़\n\n*मंडी भाव (₹/क्विंटल):*\n• धान: ₹2441 (Azamgarh APMC मंडी)\n• आलू: ₹2000 (Azamgarh APMC मंडी)\n• अदरक: ₹3000 (Azamgarh APMC मंडी)\n• टमाटर: ₹1622 (Azamgarh APMC मंडी)\n• लहसुन: ₹4000 (Azamgarh APMC मंडी)\n• हरी मिर्च: ₹2607 (Azamgarh APMC मंडी)\n\n*मौसम:* 22°/15°C, बारिश की संभावना 24%\n\nℹ️ भाव मंडी के हिसाब से थोड़ा ऊपर-नीचे हो सकता है।\n📲 रोज़ का भाव सीधे फ़ोन पर — Agromanch app:\nhttps://play.google.com/store/apps/details?id=com.agromanch.app"
     }
   ]
 }
